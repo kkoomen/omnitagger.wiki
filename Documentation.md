@@ -39,7 +39,7 @@ Let's omnitagger grab files recursively (self-explaining).
 
 ## -c, --clear
 
-When omnitagger is about to write the metadata and the user passed the `-c` or `--clear` flag it will first clear all the metadata that's in the audio file (if it exists).
+When omnitagger is about to write the metadata and the user passed the `-c` or `--clear` flag it will first clear all the metadata that's in the audio file (if it exists) before writing the new metadata.
 
 ## -f, --filetypes
 
