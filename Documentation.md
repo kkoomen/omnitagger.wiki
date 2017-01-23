@@ -31,7 +31,7 @@ Simply run e.g.: `$ omnitagger -e "3 Doors Down"`
 
 Another good example would be `ACDC - TNT.mp3`. You want both the artist and title to be as it is; untouched.
 
-Simply run: `$ omnitagger -e "ACDC" "TNT"` (quotes here are useless, but for the sake of simplicity) The output will still be: `ACDC - TNT.mp3`.
+Simply run: `$ omnitagger -e "ACDC" "TNT"` The output will still be: `ACDC - TNT.mp3`.
 
 ## -r, --recursive
 
