@@ -59,8 +59,16 @@ Will remove the original file after running.
 
 On default omnitagger will not titlecase articles within the filename. For example:
 
-`01)_FOx____sTeVENsoN- CHECK THAT, a trIGgeR.mp3` --> `Fox stevenson - Check That, a Trigger.mp3`
+`01)_FOx____sTeVENsoN- CHECK THAT, a trIGgeR.mp3` 
 
-Using the `--titlecase-articles`:
+will result in
 
-`01)_FOx____sTeVENsoN- CHECK THAT, a trIGgeR.mp3` --> `Fox stevenson - Check That, A Trigger.mp3`
+`Fox stevenson - Check That, a Trigger.mp3`
+
+Using the `--titlecase-articles` flag:
+
+`01)_FOx____sTeVENsoN- CHECK THAT, a trIGgeR.mp3` 
+
+will result in
+
+ `Fox stevenson - Check That, A Trigger.mp3`
