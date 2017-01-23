@@ -1,0 +1,1 @@
+Any questions? Feel free to contact me: koomen@protonmail.com or do a pull request if you have improvements / new features.
