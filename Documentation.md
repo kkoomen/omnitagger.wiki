@@ -1,1 +1,66 @@
-Coming soon.
+# Basic usage
+
+When you've installed omnitagger you can simply go to a directory where you have your audio files and run the `omnitagger` command. I'd suggest you read the [How it works](https://github.com/muts/omnitagger/wiki#how-it-works) on the wiki.
+
+```
+$ omnitagger -h
+usage: omnitagger [-h] [-e EXCEPTIONS [EXCEPTIONS ...]] [-r] [-c]
+                  [-f FILETYPES [FILETYPES ...]] [--remove-original]
+                  [--titlecase-articles]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -e EXCEPTIONS [EXCEPTIONS ...], --exceptions EXCEPTIONS [EXCEPTIONS ...]
+                        enter full artist or file names that you don't want to
+                        be title cased
+  -r, --recursive       grab files recursively
+  -c, --clear           clear all existing metadata on all files before
+                        inserting new ones
+  -f FILETYPES [FILETYPES ...], --filetypes FILETYPES [FILETYPES ...]
+                        enter filetype(s) the script should only look for
+                        (.mp3/.flac/.ogg)
+  --remove-original     removes the original file after running
+  --titlecase-articles  titlecase articles such as: a, an, and, as, that etc..
+```
+
+## -e, --exceptions
+
+I haven't test it, but I know it will remove the "3" in e.g. "3 Doors Down". Let's say you have that as an artist and you don't want that "3" to be removed. You can run omnitagger with an exception for "3 Doors Down" (case sensitive!).
+
+Simply run e.g.: `$ omnitagger -e "3 Doors Down"`
+
+Another good example would be `ACDC - TNT.mp3`. You want both the artist and title to be as it is; untouched.
+
+Simply run: `$ omnitagger -e "ACDC" "TNT"` (quotes here are useless, but for the sake of simplicity) The output will still be: `ACDC - TNT.mp3`.
+
+## -r, --recursive
+
+Let's omnitagger grab files recursively (self-explaining).
+
+## -c, --clear
+
+When omnitagger is about to write the metadata and the user passed the `-c` or `--clear` flag it will first clear all the metadata that's in the audio file (if it exists).
+
+## -f, --filetypes
+
+Omnitagger accepts `mp3` `ogg` `flac` flac files only for now. It will looks for all 3 extensions on default. Let's say you only want the `flac` files to be taken. Simply run:
+
+`$ omnitagger -f flac`
+
+Or maybe you want flac and mp3 files. Simply run:
+
+`$ omnitagger -f flac mp3`
+
+## --remove-original
+
+Will remove the original file after running.
+
+## --titlecase-articles
+
+On default omnitagger will not titlecase articles within the filename. For example:
+
+`01)_FOx____sTeVENsoN- CHECK THAT, a trIGgeR.mp3` --> `Fox stevenson - Check That, a Trigger.mp3`
+
+Using the `--titlecase-articles`:
+
+`01)_FOx____sTeVENsoN- CHECK THAT, a trIGgeR.mp3` --> `Fox stevenson - Check That, A Trigger.mp3`
