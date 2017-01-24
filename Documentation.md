@@ -35,7 +35,7 @@ Simply run: `$ omnitagger -e "ACDC" "TNT"` The output will still be: `ACDC - TNT
 
 ## -r, --recursive
 
-Let's omnitagger grab files recursively (self-explaining).
+Lets omnitagger grab files recursively (self-explaining).
 
 ## -c, --clear
 
