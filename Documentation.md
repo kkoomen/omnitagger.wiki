@@ -1,6 +1,6 @@
 # Basic usage
 
-When you've installed omnitagger you can simply go to a directory where you have your audio files and run the `omnitagger` command. I'd suggest you read the [How it works](https://github.com/muts/omnitagger/wiki#how-it-works) on the wiki to learn how omnitagger goes through the whole process.
+When you've installed omnitagger you can simply go to a directory where you have your audio files and run the `omnitagger` command. I'd suggest you read the [How it works](https://github.com/muts/omnitagger/wiki/How-it-works) on the wiki to learn how omnitagger goes through the whole process.
 
 ```
 $ omnitagger -h
