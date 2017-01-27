@@ -3,24 +3,31 @@
 When you've installed omnitagger you can simply go to a directory where you have your audio files and run the `omnitagger` command. I'd suggest you read the [How it works](https://github.com/muts/omnitagger/wiki/How-it-works) on the wiki to learn how omnitagger goes through the whole process.
 
 ```
-$ omnitagger -h
+$ omnitagger --help
 usage: omnitagger [-h] [-e EXCEPTIONS [EXCEPTIONS ...]] [-r] [-c]
-                  [-f FILETYPES [FILETYPES ...]] [--remove-original]
-                  [--titlecase-articles]
+                  [-f FILETYPES [FILETYPES ...]] [-d] [-t] [-l]
+                  [-s SKIP [SKIP ...]]
 
 optional arguments:
   -h, --help            show this help message and exit
   -e EXCEPTIONS [EXCEPTIONS ...], --exceptions EXCEPTIONS [EXCEPTIONS ...]
-                        enter full artist or file names that you don't want to
-                        be title cased
-  -r, --recursive       grab files recursively
-  -c, --clear           clear all existing metadata on all files before
+                        Enter full artist or file names that you do not want
+                        to be title cased
+  -r, --recursive       Grab files recursively
+  -c, --clear           Clear all existing metadata on all files before
                         inserting new ones
   -f FILETYPES [FILETYPES ...], --filetypes FILETYPES [FILETYPES ...]
-                        enter filetype(s) the script should only look for
+                        Enter filetype(s) the script should only look for
                         (.mp3/.flac/.ogg)
-  --remove-original     removes the original file after running
-  --titlecase-articles  titlecase articles such as: a, an, and, as, that etc..
+  -d, --remove-original
+                        Removes the original file after running
+  -t, --titlecase-articles
+                        Titlecase articles such as: a, an, and, as, that etc..
+  -l, --fingerprint-lookup
+                        Enable fingerprint lookup for files (much longer
+                        process)
+  -s SKIP [SKIP ...], --skip SKIP [SKIP ...]
+                        Specify the files you want to skip
 ```
 
 ## -e, --exceptions
@@ -51,11 +58,11 @@ Or maybe you want flac and mp3 files. Simply run:
 
 `$ omnitagger -f flac mp3`
 
-## --remove-original
+## -d, --remove-original
 
 Will remove the original file after running.
 
-## --titlecase-articles
+## -t, --titlecase-articles
 
 On default omnitagger will not titlecase articles within the filename. For example:
 
@@ -67,3 +74,28 @@ Using the `--titlecase-articles` flag: <br/>
 `01)_FOx____sTeVENsoN- CHECK THAT, a trIGgeR.mp3` <br/> 
 will result in <br/>
 `Fox stevenson - Check That, A Trigger.mp3` </br>
+
+## -l, --fingerprint-lookup
+
+Omnitagger also enables fingerprint lookup. It passes the file to [acoustid](https://acoustid.org/) which checks for the fingerprint within the file. This is the best possible way to gather metadata. Although .. sometimes it returns a filename format you really don't want. For example: `Artist - Title (Acoustic Version).mp3` while the audio file is not at all an acoustic version. Unfortunately we can't do anything about this. This is up to the webservice, [acoustid](https://acoustid.org/), but it does a great job in general.
+
+## -s, --skip
+
+If you have files you literally don't want to be picked up by omnitagger, then do e.g. this:
+
+```
+$ ls
+Sia - Chandelier.mp3
+Apek Ft. Liney - Voices.mp3
+ACDC - TNT.mp3
+ACDC - Thunderstruck.mp3
+Slayer - Flesh Storm.mp3
+Slayer - Angel of Death.mp3
+
+$ omnitagger --skip "ACDC - *" "Slayer - Flesh Storm.mp3"
+```
+
+The following files will be ignored:<br>
+`ACDC - TNT.mp3`<br>
+`ACDC - Thunderstruck.mp3`<br>
+`Slayer - Flesh Storm.mp3`<br>
