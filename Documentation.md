@@ -6,7 +6,7 @@ When you've installed omnitagger you can simply go to a directory where you have
 $ omnitagger --help
 usage: omnitagger [-h] [-e EXCEPTIONS [EXCEPTIONS ...]] [-r] [-c]
                   [-f FILETYPES [FILETYPES ...]] [-d] [-t] [-l]
-                  [-s SKIP [SKIP ...]]
+                  [-i IGNORE [IGNORE ...]] [-s]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -26,8 +26,12 @@ optional arguments:
   -l, --fingerprint-lookup
                         Enable fingerprint lookup for files (much longer
                         process)
-  -s SKIP [SKIP ...], --skip SKIP [SKIP ...]
-                        Specify the files you want to skip
+  -i IGNORE [IGNORE ...], --ignore IGNORE [IGNORE ...]
+                        Specify the files you want omnitagger to ignore
+                        completely
+  -s, --skip-beautifying
+                        If your files are already correct, omnitagger wil not
+                        beautify them
 ```
 
 ## -e, --exceptions
@@ -79,9 +83,9 @@ will result in <br/>
 
 Omnitagger also enables fingerprint lookup. It passes the file to [acoustid](https://acoustid.org/) which checks for the fingerprint within the file. This is the best possible way to gather metadata. Although .. sometimes it returns a filename format you really don't want. For example: `Artist - Title (Acoustic Version).mp3` while the audio file is not at all an acoustic version. Unfortunately we can't do anything about this. This is up to the webservice, [acoustid](https://acoustid.org/), but it does a great job in general.
 
-## -s, --skip
+## -i, --ignore
 
-If you have files you literally don't want to be picked up by omnitagger, then do e.g. this:
+If you have files you literally don't want to be fully ignored up by omnitagger, then do e.g. this:
 
 ```
 $ ls
@@ -99,3 +103,7 @@ The following files will be ignored:<br>
 `ACDC - TNT.mp3`<br>
 `ACDC - Thunderstruck.mp3`<br>
 `Slayer - Flesh Storm.mp3`<br>
+
+## -s, --skip-beautifying
+
+If you have files that are, for you personally, already correct, then omnitagger won't beautify them. Note that it will still remove track numbers in front of the filename and remove extra whitespaces.
