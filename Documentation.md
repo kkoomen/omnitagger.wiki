@@ -6,7 +6,7 @@ When you've installed omnitagger you can simply go to a directory where you have
 $ omnitagger --help
 usage: omnitagger [-h] [-e EXCEPTIONS [EXCEPTIONS ...]] [-r] [-c]
                   [-f FILETYPES [FILETYPES ...]] [-d] [-t] [-l]
-                  [-i IGNORE [IGNORE ...]] [-s]
+                  [-i IGNORE_FILES [IGNORE_FILES ...]] [-s]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -26,7 +26,7 @@ optional arguments:
   -l, --fingerprint-lookup
                         Enable fingerprint lookup for files (much longer
                         process)
-  -i IGNORE [IGNORE ...], --ignore IGNORE [IGNORE ...]
+  -i IGNORE_FILES [IGNORE_FILES ...], --ignore-files IGNORE_FILES [IGNORE_FILES ...]
                         Specify the files you want omnitagger to ignore
                         completely
   -s, --skip-beautifying
@@ -83,7 +83,7 @@ will result in <br/>
 
 Omnitagger also enables fingerprint lookup. It passes the file to [acoustid](https://acoustid.org/) which checks for the fingerprint within the file. This is the best possible way to gather metadata. Although .. sometimes it returns a filename format you really don't want. For example: `Artist - Title (Acoustic Version).mp3` while the audio file is not at all an acoustic version. Unfortunately we can't do anything about this. This is up to the webservice, [acoustid](https://acoustid.org/), but it does a great job in general.
 
-## -i, --ignore
+## -i, --ignore-files
 
 If you have files you literally don't want to be fully ignored up by omnitagger, then do e.g. this:
 
