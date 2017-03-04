@@ -12,4 +12,4 @@ When the file is beautified it will copy the file under the `omnitagger/` folder
 
 After that process you have a nicely named filename with metatags!
 
-Visit the [Documentation](https://github.com/muts/omnitagger/wiki/Documentation) page for more information.
+Visit the [Documentation](https://github.com/kkoomen/omnitagger/wiki/Documentation) page for more information.
